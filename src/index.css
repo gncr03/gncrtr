@@ -1,0 +1,66 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: 'Outfit', system-ui, sans-serif;
+    --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+  }
+
+  html, body, #root {
+    height: 100%;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    background-color: #000000;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #000000;
+    color: #F1F5F9;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono, .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Custom sleek pure-black scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #000000;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(115, 115, 115, 0.45);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(163, 163, 163, 0.65);
+}
+
+/* Instant 0ms border-only focus highlight (zero fade/scale animation) */
+.tv-focus,
+button,
+[role="button"] {
+  transition-duration: 0ms !important;
+}
+
+.tv-focus:focus-visible,
+button:focus-visible,
+[role="button"]:focus-visible {
+  outline: 3px solid #D4B47C;
+  outline-offset: 2px;
+  box-shadow: none;
+  transform: none !important;
+  z-index: 15;
+}
